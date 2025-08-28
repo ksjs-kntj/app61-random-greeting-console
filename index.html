@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>app61-random-greeting-console</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; margin-top: 50px; }
+    button { padding: 10px 20px; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <h1>app61-random-greeting-console 🙋</h1>
+  <p>ボタンを押すと「おはよう / こんにちは / こんばんは」からランダムに1つをコンソールに表示します</p>
+  <button id="greetBtn">実行</button>
+
+  <script>
+    /*---- 1) DOM参照 ---------------------------*/
+    // TODO: #greetBtn を取得する
+    const greetBtnEl = document.getElementById('greetBtn');
+
+    /*---- 2) 関数 ------------------------------*/
+    // TODO: ["おはよう","こんにちは","こんばんは"] の配列を用意する
+    // TODO: ランダムに1つ選んで console.log する関数を作る
+    const greetingFunc = () => {
+      // 配列
+      const greetingArray= ["おはよう👶","こんにちは👩","こんばんは🙋"];
+      // ランダムに選択
+      const randomSelectValue = greetingArray[Math.floor(Math.random() * greetingArray.length)];
+      // 表示
+      console.log(randomSelectValue);
+    };
+
+    /*---- 3) イベント登録 ----------------------*/
+    // TODO: ボタンがクリックされたときに関数を呼び出す
+    greetBtnEl.addEventListener('click', () => {
+      greetingFunc();
+    });
+  </script>
+</body>
+</html>
